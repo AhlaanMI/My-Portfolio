@@ -3,15 +3,15 @@ export const site = {
   firstName: "Ahlaan",
   roles: [
     "Full-Stack Software Engineer",
-    "Founder of Flowstack",
+    "Marketing Executive & Lead Developer",
     "Full-Stack Web Developer",
   ],
   descriptor: "Full-Stack Software Engineer",
-  eyebrow: "FULL-STACK SOFTWARE ENGINEER · BUILDER · FOUNDER",
+  eyebrow: "FULL-STACK SOFTWARE ENGINEER · BUILDER · MARKETING EXECUTIVE",
   heroHeadlineTop: "I build digital products",
   heroHeadlineBottom: "that turn ideas into real-world experiences.",
   heroSub:
-    "Full-stack software engineer with 2+ years of experience building production web applications, client websites and digital products with React, Next.js, TypeScript, Laravel and Node.js.",
+    "Full-stack software engineer with 4+ years of experience building production web applications, client websites and digital products with React, Next.js, TypeScript, Laravel and Node.js.",
   availability: "Available for selected opportunities",
   location: "Sri Lanka",
   email: "mohamedahlan58@gmail.com",
@@ -34,7 +34,7 @@ export const navLinks = [
 ];
 
 export const stats = [
-  { value: "2+", label: "Years building web products" },
+  { value: "4+", label: "Years building web products" },
   { value: "40+", label: "Full-stack & AI-integrated projects" },
   { value: "4", label: "Clients served through Flowstack" },
   { value: "3", label: "Professional engineering environments" },

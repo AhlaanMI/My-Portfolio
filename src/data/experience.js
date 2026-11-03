@@ -40,15 +40,15 @@ export const experienceData = [
     id: "flowstack",
     company: "Flowstack",
     location: "Sri Lanka · Qatar",
-    type: "Founder",
+    type: "Full-time",
     overall: "2025 — Present",
     roles: [
       {
-        title: "Founder & Lead Developer",
+        title: "Marketing Executive & Lead Developer",
         period: "2025 — Present",
-        tag: "Founder",
+        tag: "Current",
         summary:
-          "Founded Flowstack to build production websites and digital experiences for businesses across Sri Lanka and Qatar.",
+          "Driving marketing strategy and leading development to build production websites and digital experiences for businesses across Sri Lanka and Qatar.",
         achievements: [
           "Delivered client projects end-to-end — from requirements and UI/UX to development, deployment and SEO",
           "Served 4 clients across web development and digital services",

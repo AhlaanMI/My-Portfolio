@@ -82,7 +82,7 @@ export const projectsData = [
     year: "2026",
     summary:
       "A production marketing website delivered for a real client — my first Flowstack client project.",
-    role: "Founder · Designer · Developer",
+    role: "Marketing Executive · Lead Developer",
     outcome:
       "Deployed as a live marketing site with booking and inquiry flows designed around client goals.",
     challenge:

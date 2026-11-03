@@ -14,7 +14,7 @@ const Footer = () => {
               Ahlaan Imamdeen
             </p>
             <p className="text-sm text-secondary mt-1">
-              Full-stack Software Engineer · Founder of Flowstack
+              Full-stack Software Engineer · Marketing Executive & Lead Developer
             </p>
           </div>
 

@@ -11,8 +11,8 @@ const stories = [
     text: "10+ full-stack and AI-integrated projects, from research systems to internal products.",
   },
   {
-    title: "Founder",
-    text: "Flowstack, where I own the entire client lifecycle — from requirements to deployment.",
+    title: "Marketing Executive",
+    text: "Flowstack, where I lead marketing and development across the entire client lifecycle — from requirements to deployment.",
   },
 ];
 

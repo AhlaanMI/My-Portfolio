@@ -13,12 +13,12 @@ const Flowstack = () => (
           <p className="eyebrow mb-3">Flowstack</p>
           <h2 className="section-title mb-6">I run a web development practice.</h2>
           <p className="text-secondary leading-relaxed mb-6">
-            I founded Flowstack to build production websites and digital experiences for
+            I lead Flowstack to build production websites and digital experiences for
             businesses across Sri Lanka and Qatar — taking projects from a first conversation
             all the way to a live, optimized product.
           </p>
           <p className="text-secondary leading-relaxed mb-8">
-            As Founder & Lead Developer, I independently manage the complete lifecycle from
+            As Marketing Executive & Lead Developer, I independently manage the complete lifecycle from
             requirements to deployment. Flowstack Agency OS — my featured project — is the
             internal system I built to run it.
           </p>
