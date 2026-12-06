@@ -37,7 +37,7 @@ export const stats = [
   { value: "4+", label: "Years building web products" },
   { value: "40+", label: "Full-stack & AI-integrated projects" },
   { value: "4", label: "Clients served through Flowstack" },
-  { value: "3", label: "Professional engineering environments" },
+  { value: "4", label: "Professional engineering environments" },
 ];
 
 export const services = [
