@@ -41,11 +41,11 @@ export const experienceData = [
     company: "Flowstack",
     location: "Sri Lanka · Qatar",
     type: "Full-time",
-    overall: "2025 — Present",
+    overall: "2023 — Present",
     roles: [
       {
         title: "Marketing Executive & Lead Developer",
-        period: "2025 — Present",
+        period: "2023 — Present",
         tag: "Current",
         summary:
           "Driving marketing strategy and leading development to build production websites and digital experiences for businesses across Sri Lanka and Qatar.",
@@ -60,6 +60,30 @@ export const experienceData = [
     stack: ["React", "Next.js", "Tailwind CSS", "SEO", "Deployment"],
     environment: ["Client communication", "End-to-end ownership"],
     focus: ["Requirements", "UI/UX", "Development", "Deployment", "SEO"],
+  },
+  {
+    id: "urban-innovation-services",
+    company: "Urban Innovation Services",
+    location: "Remote",
+    type: "Contract",
+    overall: "Feb 2025 — Feb 2026",
+    roles: [
+      {
+        title: "Front-End Engineer",
+        period: "Feb 2025 — Feb 2026",
+        tag: "Contract",
+        summary:
+          "Built and maintained front-end interfaces for ERP projects, contributing to Odoo implementations and the company website.",
+        achievements: [
+          "Built and maintained front-end user interfaces for ERP projects",
+          "Contributed to Odoo implementations across ERP projects",
+          "Developed the front end of the company website",
+        ],
+      },
+    ],
+    stack: ["JavaScript", "Odoo", "ERP", "HTML/CSS"],
+    environment: ["ERP projects", "Odoo implementations", "Remote"],
+    focus: ["Frontend", "ERP", "Company website"],
   },
   {
     id: "gamage",
