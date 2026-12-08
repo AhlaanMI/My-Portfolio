@@ -151,6 +151,13 @@ function Hero() {
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, []);
 
+  useEffect(() => {
+    const roleTimer = window.setInterval(() => {
+      setActiveRole((currentRole) => (currentRole + 1) % roles.length);
+    }, 3500);
+    return () => window.clearInterval(roleTimer);
+  }, [roles.length]);
+
   const visibleRoles = [-1, 0, 1].map((offset) => roles[(activeRole + offset + roles.length) % roles.length]);
   return (
     <section id="home" className="hero section-white">
