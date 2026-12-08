@@ -156,7 +156,7 @@ function Hero() {
     <section id="home" className="hero section-white">
       <div className="hero-inner page-width">
         <Reveal>
-          <p className="hello"><span aria-hidden="true">👋</span> Assalamu Alaikum</p>
+          <p className="hello"><span aria-hidden="true">👋</span> Hello</p>
           <h1>I&apos;m <span>Ahlaan</span></h1>
           <div className="hero-role-picker" aria-label="Choose a role">
             {visibleRoles.map((role, index) => {
