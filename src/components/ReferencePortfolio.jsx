@@ -396,6 +396,7 @@ function Projects() {
 }
 
 function Process() {
+  const processImages = ["/images/chatbot.PNG", "/images/prodect.PNG", "/images/extreme.png"];
   const steps = [
     { number: "01", title: "Understand the problem", description: "Start with the goal, the people, and the context before writing a line of code.", icon: FiCompass },
     { number: "02", title: "Plan the solution", description: "Turn ambiguity into a clear structure, sensible architecture, and a focused path forward.", icon: FiLayers },
@@ -403,7 +404,7 @@ function Process() {
   ];
   return (
     <section id="process" className="section-muted process-section">
-      <div className="page-width"><Reveal><SectionIntro eyebrow="My process" title="How I work" description="A simple process from understanding to execution." /></Reveal><div className="process-grid">{steps.map((step, index) => { const Icon = step.icon; return <Reveal key={step.number} delay={index * 0.08}><article className="process-card"><div className="process-overlay" /><img src={publicUrl(index === 2 ? "/hero.jpg" : "/HeroImage.jpg")} alt="" /><div className="process-content"><span className="process-icon"><Icon /></span><span className="process-number">{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></div></article></Reveal>; })}</div></div>
+       <div className="page-width"><Reveal><SectionIntro eyebrow="My process" title="How I work" description="A simple process from understanding to execution." /></Reveal><div className="process-grid">{steps.map((step, index) => { const Icon = step.icon; return <Reveal key={step.number} delay={index * 0.08}><article className="process-card"><div className="process-overlay" /><img src={publicUrl(processImages[index])} alt="" /><div className="process-content"><span className="process-icon"><Icon /></span><span className="process-number">{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></div></article></Reveal>; })}</div></div>
     </section>
   );
 }
