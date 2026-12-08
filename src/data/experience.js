@@ -11,7 +11,7 @@ export const experienceData = [
         period: "Feb 2026 — Aug 2026",
         tag: "Promoted",
         summary:
-          "Promoted from Software Engineering Intern, taking independent ownership of frontend and backend development across production applications.",
+          "Contributed to building and delivering scalable, production-ready full-stack applications, including Moto Guru and InSriLanka, using Laravel, React.js, Next.js, TypeScript, MongoDB, Firebase, REST APIs, and CI/CD within Agile development teams.",
         achievements: [
           "Owned full-stack features end-to-end across React, Next.js and Laravel codebases",
           "Built vehicle search and filter flows, listing creation and user dashboard functionality",
