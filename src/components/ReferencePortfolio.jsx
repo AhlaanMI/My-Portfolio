@@ -21,21 +21,30 @@ import {
   FiZap,
 } from "react-icons/fi";
 import {
-  SiChatbot,
+  SiFigma,
+  SiGit,
   SiGithub,
+  SiGithubactions,
   SiJavascript,
+  SiLaravel,
   SiMongodb,
   SiMysql,
   SiNextdotjs,
+  SiNodedotjs,
+  SiOpenai,
+  SiPhp,
+  SiPostman,
   SiReact,
   SiTailwindcss,
   SiTypescript,
+  SiVercel,
+  SiVisualstudiocode,
 } from "react-icons/si";
 import { site } from "../data/site";
 import { experienceData } from "../data/experience";
 import { projectsData } from "../data/projects";
 
-const publicUrl = (path) => `${process.env.PUBLIC_URL || ""}${path}`;
+const publicUrl = (path) => /^https?:\/\//.test(path) ? path : `${process.env.PUBLIC_URL || ""}${path}`;
 const bookingUrl = "https://calendar.app.google/Wnz4SCiTsKBWWmFV6";
 
 function GoogleMeetIcon() {
@@ -241,25 +250,46 @@ function Education() {
   );
 }
 
-const skillGroups = [
-  { label: "Frontend", color: "blue", items: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"] },
-  { label: "Backend", color: "cream", items: ["Node.js", "Laravel", "PHP", "REST APIs"] },
-  { label: "Data & delivery", color: "green", items: ["MySQL", "MongoDB", "Git", "GitHub", "Vercel", "CI/CD"] },
+const toolGroups = [
+  { label: "Research & Development", tone: "blue", icon: FiCompass, tools: [["ChatGPT", SiOpenai], ["VS Code", SiVisualstudiocode], ["GitHub", SiGithub], ["CI/CD", SiGithubactions]] },
+  { label: "Design & Inspiration", tone: "lavender", icon: FiZap, tools: [["Figma", SiFigma], ["React", SiReact], ["Tailwind CSS", SiTailwindcss], ["Next.js", SiNextdotjs]] },
+  { label: "Backend & Data", tone: "cream", icon: FiCode, tools: [["Node.js", SiNodedotjs], ["Laravel", SiLaravel], ["PHP", SiPhp], ["MySQL", SiMysql]] },
+  { label: "Delivery & Collaboration", tone: "green", icon: FiMessageCircle, tools: [["Git", SiGit], ["GitHub", SiGithub], ["Vercel", SiVercel], ["REST APIs", SiPostman]] },
 ];
 
+const skillGroups = [
+  { label: "Frontend", color: "blue", items: [["React.js", SiReact], ["Next.js", SiNextdotjs], ["TypeScript", SiTypescript], ["JavaScript", SiJavascript], ["Tailwind CSS", SiTailwindcss]] },
+  { label: "Backend", color: "cream", items: [["Node.js", SiNodedotjs], ["Laravel", SiLaravel], ["PHP", SiPhp], ["REST APIs", SiPostman]] },
+  { label: "Data & delivery", color: "green", items: [["MySQL", SiMysql], ["MongoDB", SiMongodb], ["Git", SiGit], ["GitHub", SiGithub], ["Vercel", SiVercel], ["CI/CD", SiGithubactions]] },
+];
+
+function ToolCluster({ group, className }) {
+  const GroupIcon = group.icon;
+  return (
+    <Reveal className={`tool-cluster ${className}`}>
+      <span className={`tool-cluster-label tool-cluster-label--${group.tone}`}><GroupIcon /> {group.label}</span>
+      <div className="tool-cluster-icons">
+        {group.tools.map(([name, Icon]) => <span className={`tool-icon tool-icon--${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} key={name} title={name} aria-label={name}><Icon /></span>)}
+      </div>
+    </Reveal>
+  );
+}
+
 function Capabilities() {
-  const icons = [SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiTailwindcss, SiMongodb, SiMysql, SiGithub];
   return (
     <section id="capabilities" className="section-muted capabilities-section">
       <div className="page-width capabilities-inner">
-        <Reveal className="tool-orbit tool-orbit--left"><span>Design &amp; build</span><div>{icons.slice(0, 4).map((Icon, index) => <i key={index}><Icon /></i>)}</div></Reveal>
-        <Reveal className="tool-orbit tool-orbit--right" delay={0.08}><span>Ship with confidence</span><div>{icons.slice(4).map((Icon, index) => <i key={index}><Icon /></i>)}</div></Reveal>
+        <ToolCluster group={toolGroups[0]} className="tool-cluster--left" />
+        <ToolCluster group={toolGroups[2]} className="tool-cluster--right" />
+        <ToolCluster group={toolGroups[1]} className="tool-cluster--bottom-left" />
+        <ToolCluster group={toolGroups[3]} className="tool-cluster--bottom-right" />
         <Reveal className="capabilities-main">
-          <span className="section-kicker"><FiCode /> Engineering toolkit</span>
           <h2>Tools &amp; capabilities</h2>
           <p>A practical mix of tools I use to design, build, ship, and improve useful digital products.</p>
-          <div className="skill-group-row">{skillGroups.map((group) => <div className={`skill-group skill-group--${group.color}`} key={group.label}><h3>{group.label}</h3><div>{group.items.map((item) => <span key={item}>{item}</span>)}</div></div>)}</div>
-          <div className="ai-note"><SiChatbot /> AI-assisted development with GitHub Copilot, ChatGPT, and an engineer in the loop.</div>
+          <div className="skill-group-row">
+            {skillGroups.map((group) => <div className={`skill-group skill-group--${group.color}`} key={group.label}><h3>{group.label}</h3><div>{group.items.map(([name, Icon]) => <span className={`skill-chip skill-chip--${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} key={name} title={name}><Icon /> {name}</span>)}</div></div>)}
+          </div>
+          <div className="ai-note"><SiOpenai /> AI-assisted development with GitHub Copilot, ChatGPT, and an engineer in the loop.</div>
         </Reveal>
       </div>
     </section>

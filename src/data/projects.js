@@ -20,7 +20,7 @@ export const projectsData = [
     ],
     tags: ["Product", "Internal tool", "Agency operations"],
     stack: ["Next.js", "TypeScript", "Auth", "State management", "Database"],
-    image: "/images/prodect.PNG",
+    image: "https://plus.unsplash.com/premium_vector-1714618826963-d90a5121c622?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     liveUrl: "https://app.flowstack.ink/",
     github: "",
   },
