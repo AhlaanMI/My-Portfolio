@@ -134,9 +134,9 @@ function Navbar() {
 
 function Hero() {
   const roles = [
-    { label: "AI-Assisted Builder", icon: FiCode, tone: "cream", description: "Building thoughtful products with AI-assisted workflows from idea to launch." },
-    { label: "Product Designer", icon: FiCompass, tone: "blue", description: "Shaping clear interfaces and useful experiences around real people." },
-    { label: "Content Creator", icon: FiMessageCircle, tone: "lavender", description: "Sharing ideas, experiments, and lessons from the work behind the screen." },
+    { label: "AI-Assisted Builder", icon: FiCode, tone: "cream", description: <>Building thoughtful products with <strong>AI-assisted workflows</strong> from idea to launch.</> },
+    { label: "Product Designer", icon: FiCompass, tone: "blue", description: <>Shaping <strong>clear interfaces</strong> and useful experiences around real people.</> },
+    { label: "Content Creator", icon: FiMessageCircle, tone: "lavender", description: <>Sharing <strong>ideas and experiments</strong>, plus lessons from the work behind the screen.</> },
   ];
   const [activeRole, setActiveRole] = useState(0);
   const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
@@ -184,7 +184,7 @@ function Hero() {
               );
             })}
           </div>
-          <p className="hero-lede">{roles[activeRole].description}</p>
+          <p className="hero-lede">{roles[activeRole].description}<span className="hero-description-icon" aria-hidden="true"><FiZap /></span></p>
           <div className="hero-actions">
             <a className="primary-button" href={bookingUrl} target="_blank" rel="noreferrer"><GoogleMeetIcon /> Book a Free Meeting <FiArrowUpRight /></a>
           </div>

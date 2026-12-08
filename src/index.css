@@ -62,7 +62,7 @@ img { display: block; max-width: 100%; }
 .role-option--cream { background: var(--cream); }.role-option--blue { background: var(--blue); }.role-option--lavender { background: var(--lavender); }
 .role-option:not(.is-active) { border-radius: 50%; }
 .role-option:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.hero-lede { color: #737780; font-size: 13px; min-height: 20px; }
+.hero-lede { color: #737780; font-size: 13px; min-height: 20px; }.hero-lede strong { color: var(--ink); font-weight: 700; }.hero-description-icon { color: #f2ad24; display: inline-flex; margin-left: 5px; vertical-align: -2px; }.hero-description-icon svg { height: 14px; width: 14px; }
 .hero-actions { align-items: center; display: flex; gap: 20px; justify-content: center; margin-top: 27px; }
 .primary-button, .outline-button, .pill-link { align-items: center; border-radius: 999px; display: inline-flex; font-size: 11px; font-weight: 600; gap: 10px; justify-content: center; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .primary-button { background: var(--ink); box-shadow: 0 8px 18px rgba(17,19,27,.1); color: #fff; padding: 12px 17px; }
