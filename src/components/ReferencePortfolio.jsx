@@ -422,7 +422,26 @@ function Services() {
 
 function BeyondCode() {
   return (
-    <section id="beyond" className="section-muted beyond-section"><div className="page-width"><Reveal><SectionIntro eyebrow="Beyond the code" title="Curious by default." description="The things I care about, learn from, and carry beyond a code editor." /></Reveal><div className="beyond-grid"><Reveal className="beyond-story"><h3>Building with purpose</h3><p>I care about the space where engineering, communication, and real people meet. I like taking responsibility for the whole journey — understanding a need, shaping a useful solution, and making it easier for someone else to do their best work.</p><p>Outside day-to-day delivery, I keep learning through experiments, research, and the communities around me.</p><div className="beyond-values"><span><FiHeart /> Useful over flashy</span><span><FiCompass /> Learn in public</span><span><FiMessageCircle /> Communicate clearly</span></div></Reveal><Reveal className="beyond-collage" delay={0.1}><img className="collage-main" src={publicUrl("/HeroImage.jpg")} alt="Ahlaan Imamdeen" /><img className="collage-small collage-small--one" src={publicUrl("/images/extreme.png")} alt="A project interface" /><img className="collage-small collage-small--two" src={publicUrl("/images/prodect.PNG")} alt="A dashboard interface" /></Reveal></div></div></section>
+    <section id="beyond" className="section-muted beyond-section">
+      <div className="page-width">
+        <Reveal>
+          <SectionIntro eyebrow="Beyond the code" title="Curious by default." description="The things I care about, learn from, and carry beyond a code editor." />
+        </Reveal>
+        <Reveal className="beyond-panel">
+          <div className="beyond-panel-copy">
+            <span className="beyond-story-kicker"><FiCompass /> How I think</span>
+            <h3>Building with purpose</h3>
+            <p className="beyond-lead">Good engineering is more than shipping features. It is understanding people, communicating clearly, and taking responsibility for the whole journey.</p>
+            <p>I keep learning through experiments, research, and the communities around me — then bring those lessons back into the work.</p>
+          </div>
+          <div className="beyond-values">
+            <div className="beyond-value beyond-value--blue"><FiHeart /><strong>Useful over flashy</strong><span>Make things that solve a real problem.</span></div>
+            <div className="beyond-value beyond-value--cream"><FiCompass /><strong>Learn in public</strong><span>Stay curious, share the process.</span></div>
+            <div className="beyond-value beyond-value--green"><FiMessageCircle /><strong>Communicate clearly</strong><span>Keep people aligned from idea to launch.</span></div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 }
 

@@ -222,3 +222,12 @@ img { display: block; max-width: 100%; }
   .contact-section { padding-bottom: 120px; }
   .contact-portrait { bottom: -72px; height: 245px; right: -18px; top: auto; width: 368px; }
 }
+
+/* Finished text-led Beyond the Code layout */
+.beyond-panel { background: #fff; border: 1px solid rgba(17,19,27,.04); border-radius: 28px; box-shadow: 0 18px 42px rgba(17,19,27,.06); margin: 0 auto; max-width: 900px; overflow: hidden; padding: 42px; text-align: center; }
+.beyond-panel-copy { margin: 0 auto; max-width: 650px; }
+.beyond-story-kicker { align-items: center; color: #616879; display: inline-flex; font-size: 10px; gap: 6px; margin-bottom: 13px; }.beyond-story-kicker svg { color: #5868d8; height: 14px; width: 14px; }
+.beyond-panel h3 { font-family: Manrope, sans-serif; font-size: 27px; letter-spacing: -.05em; margin-bottom: 13px; }.beyond-panel p { color: #70747d; font-size: 12px; line-height: 1.7; margin: 0 auto 10px; max-width: 610px; }.beyond-panel .beyond-lead { color: #555b67; font-size: 13px; }
+.beyond-panel .beyond-values { border-top: 1px solid var(--line); display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); margin-top: 28px; padding-top: 24px; text-align: left; }
+.beyond-value { border-radius: 18px; padding: 17px; }.beyond-value--blue { background: var(--blue); }.beyond-value--cream { background: var(--cream); }.beyond-value--green { background: var(--green); }.beyond-value > svg { background: rgba(255,255,255,.72); border-radius: 50%; height: 27px; margin-bottom: 14px; padding: 7px; width: 27px; }.beyond-value strong { display: block; font-size: 12px; margin-bottom: 4px; }.beyond-value span { color: #68707b; display: block; font-size: 10px; line-height: 1.45; }
+@media (max-width: 720px) { .beyond-panel { padding: 27px 20px; }.beyond-panel .beyond-values { grid-template-columns: 1fr; }.beyond-value { text-align: left; } }
