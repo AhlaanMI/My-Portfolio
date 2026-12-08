@@ -20,7 +20,8 @@ export const projectsData = [
     ],
     tags: ["Product", "Internal tool", "Agency operations"],
     stack: ["Next.js", "TypeScript", "Auth", "State management", "Database"],
-    image: "https://plus.unsplash.com/premium_vector-1714618826963-d90a5121c622?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image:
+      "https://plus.unsplash.com/premium_vector-1714618826963-d90a5121c622?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     liveUrl: "https://app.flowstack.ink/",
     github: "",
   },
@@ -70,7 +71,8 @@ export const projectsData = [
     ],
     tags: ["Research", "AI/ML", "NLP", "IoT"],
     stack: ["Python", "TensorFlow", "Flask", "NLP", "ML"],
-    image: "/images/chatbot.PNG",
+    image:
+      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     liveUrl: "https://automile-landing-page-main.vercel.app/",
     github: "",
   },
@@ -110,10 +112,24 @@ export const projectsData = [
     role: "Full-stack contributor",
     outcome:
       "Shipped production features inside a real engineering team using Agile and CI/CD.",
-    challenge: "Working within production standards — branching, reviews and deployment pipelines.",
-    features: ["Vehicle listings", "Search & filter", "User dashboard", "CRUD APIs"],
+    challenge:
+      "Working within production standards — branching, reviews and deployment pipelines.",
+    features: [
+      "Vehicle listings",
+      "Search & filter",
+      "User dashboard",
+      "CRUD APIs",
+    ],
     tags: ["Production", "Team", "Agile"],
-    stack: ["React", "Next.js", "TypeScript", "Laravel", "Node.js", "MongoDB", "Firebase"],
+    stack: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Laravel",
+      "Node.js",
+      "MongoDB",
+      "Firebase",
+    ],
     image: "/images/vehicle-marketplace.svg",
     liveUrl: "",
     github: "",
@@ -129,8 +145,14 @@ export const projectsData = [
     role: "Solo developer",
     outcome:
       "Delivered a working multi-user collaboration product with live sync and presence tracking.",
-    challenge: "Designing reliable real-time state synchronization across concurrent users.",
-    features: ["Live code sync", "Rooms & presence", "Syntax highlighting", "REST APIs"],
+    challenge:
+      "Designing reliable real-time state synchronization across concurrent users.",
+    features: [
+      "Live code sync",
+      "Rooms & presence",
+      "Syntax highlighting",
+      "REST APIs",
+    ],
     tags: ["Product", "Real-time"],
     stack: ["React", "Node.js", "Socket.IO", "MongoDB", "Express"],
     image: "/images/code-connect.svg",
@@ -139,6 +161,10 @@ export const projectsData = [
   },
 ];
 
-export const featuredProject = projectsData.find((p) => p.category === "featured");
-export const secondaryProjects = projectsData.filter((p) => p.category === "secondary");
+export const featuredProject = projectsData.find(
+  (p) => p.category === "featured",
+);
+export const secondaryProjects = projectsData.filter(
+  (p) => p.category === "secondary",
+);
 export const moreProjects = projectsData.filter((p) => p.category === "more");
