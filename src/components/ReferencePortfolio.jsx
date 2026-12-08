@@ -47,6 +47,25 @@ import { projectsData } from "../data/projects";
 const publicUrl = (path) => /^https?:\/\//.test(path) ? path : `${process.env.PUBLIC_URL || ""}${path}`;
 const bookingUrl = "https://calendar.app.google/Wnz4SCiTsKBWWmFV6";
 
+function playPopSound() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  const context = new AudioContext();
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(260, context.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(620, context.currentTime + 0.08);
+  gain.gain.setValueAtTime(0.0001, context.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.06, context.currentTime + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.1);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start();
+  oscillator.stop(context.currentTime + 0.1);
+  oscillator.addEventListener("ended", () => context.close());
+}
+
 function GoogleMeetIcon() {
   return (
     <svg className="google-meet-icon" viewBox="0 0 32 24" aria-hidden="true">
@@ -117,14 +136,14 @@ function Navbar() {
         </a>
         <div className={`nav-links${open ? " nav-links--open" : ""}`}>
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
+            <a key={item.href} href={item.href} onClick={() => { playPopSound(); setOpen(false); }}>{item.label}</a>
           ))}
         </div>
         <div className="nav-actions">
-          <a className="icon-button" href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub"><FiGithub /></a>
-          <a className="resume-button" href="#contact">Resume <FiArrowUpRight /></a>
+          <a className="icon-button" href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub" onClick={playPopSound}><FiGithub /></a>
+          <a className="resume-button" href="#contact" onClick={playPopSound}>Resume <FiArrowUpRight /></a>
         </div>
-        <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
+        <button className="menu-button" type="button" onClick={() => { playPopSound(); setOpen(!open); }} aria-expanded={open} aria-label="Toggle navigation">
           {open ? <FiX /> : <FiMenu />}
         </button>
       </nav>
@@ -174,7 +193,7 @@ function Hero() {
                   key={role.label}
                   type="button"
                   className={`role-option role-option--${role.tone}${isActive ? " is-active" : ""}`}
-                  onClick={() => setActiveRole(roles.findIndex((item) => item.label === role.label))}
+                  onClick={() => { playPopSound(); setActiveRole(roles.findIndex((item) => item.label === role.label)); }}
                   aria-label={role.label}
                   aria-pressed={isActive}
                 >
