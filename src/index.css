@@ -113,6 +113,8 @@ img { display: block; max-width: 100%; }
 .education-card { align-items: center; display: flex; flex-direction: column; }
 .education-icon { align-items: center; background: var(--cream); border: 1px solid #f0e4d2; border-radius: 50%; display: inline-flex; height: 48px; justify-content: center; margin-bottom: 19px; width: 48px; }
 .education-icon svg { height: 18px; width: 18px; }
+.education-icon--sliit { align-items: center; background: #fff; justify-content: center; overflow: hidden; padding: 7px; }
+.education-icon--sliit img { display: block; height: 100%; margin: 0 auto; object-fit: contain; object-position: center center; width: 100%; }
 .education-icon--blue { background: var(--blue); border-color: #d7e9f5; }
 .education-icon--lavender { background: var(--lavender); border-color: #e1dcfa; }
 .education-card h3 { font-size: 13px; margin-bottom: 5px; }

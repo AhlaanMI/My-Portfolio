@@ -36,7 +36,7 @@ import { experienceData } from "../data/experience";
 import { projectsData } from "../data/projects";
 
 const publicUrl = (path) => `${process.env.PUBLIC_URL || ""}${path}`;
-const googleMeetUrl = "https://meet.google.com/new";
+const bookingUrl = "https://calendar.app.google/Wnz4SCiTsKBWWmFV6";
 
 function GoogleMeetIcon() {
   return (
@@ -170,7 +170,7 @@ function Hero() {
           </div>
           <p className="hero-lede">{roles[activeRole].description}</p>
           <div className="hero-actions">
-            <a className="primary-button" href={googleMeetUrl} target="_blank" rel="noreferrer"><GoogleMeetIcon /> Book a Free Meeting <FiArrowUpRight /></a>
+            <a className="primary-button" href={bookingUrl} target="_blank" rel="noreferrer"><GoogleMeetIcon /> Book a Free Meeting <FiArrowUpRight /></a>
           </div>
         </Reveal>
         <Reveal className="hero-portrait" delay={0.12}>
@@ -232,8 +232,8 @@ function Education() {
       <div className="page-width">
         <Reveal><SectionIntro eyebrow="The foundation" title="Academic journey" description="The ideas and discipline behind how I learn and think." /></Reveal>
         <div className="education-grid">
-          <Reveal><div className="education-card"><span className="education-icon"><FiMonitor /></span><h3>BSc (Hons) Information Technology</h3><p>SLIIT — Sri Lanka Institute of Information Technology</p><span className="education-year">2021 — 2025</span></div></Reveal>
-          <Reveal delay={0.08}><div className="education-card"><span className="education-icon education-icon--blue"><FiCode /></span><h3>Software Engineering</h3><p>Research, production systems, and a habit of learning in public.</p><span className="education-year">Focus: Full-stack development</span></div></Reveal>
+          <Reveal><div className="education-card"><span className="education-icon education-icon--blue"><FiCode /></span><h3>Software Engineering</h3><p>Research, production systems, and a habit of learning in public.</p><span className="education-year">Focus: Full-stack development</span></div></Reveal>
+          <Reveal delay={0.08}><div className="education-card"><span className="education-icon education-icon--sliit"><img src="https://innovate.sliit.lk/assets/img/SLIIT-logo.png" alt="SLIIT logo" /></span><h3>BSc (Hons) Information Technology</h3><p>SLIIT — Sri Lanka Institute of Information Technology</p><span className="education-year">2021 — 2025</span></div></Reveal>
           <Reveal delay={0.16}><div className="education-card"><span className="education-icon education-icon--lavender"><FiCompass /></span><h3>Continuous learning</h3><p>Cloud, AI-assisted development, product thinking, and modern web craft.</p><span className="education-year">Always in progress</span></div></Reveal>
         </div>
       </div>
