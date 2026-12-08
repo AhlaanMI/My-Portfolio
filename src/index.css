@@ -145,10 +145,14 @@ img { display: block; max-width: 100%; }
 .tool-cluster-label svg { height: 13px; width: 13px; }
 .tool-cluster-label--blue { background: var(--blue); }.tool-cluster-label--lavender { background: var(--lavender); }.tool-cluster-label--cream { background: var(--cream); }.tool-cluster-label--green { background: var(--green); }
 .tool-cluster-icons { display: flex; gap: 7px; justify-content: center; }
-.tool-icon { align-items: center; background: #fff; border-radius: 50%; box-shadow: 0 1px 0 rgba(17,19,27,.02); color: #28303d; display: inline-flex; height: 39px; justify-content: center; transition: transform .2s ease, box-shadow .2s ease; width: 39px; }
+.tool-icon { align-items: center; animation: none; background: #fff; border-radius: 50%; box-shadow: 0 1px 0 rgba(17,19,27,.02); color: #28303d; display: inline-flex; height: 39px; justify-content: center; opacity: 0; transform: translateY(-72px) rotate(-10deg) scale(.78); transition: transform .2s ease, box-shadow .2s ease; width: 39px; }
 .tool-icon:hover { box-shadow: 0 7px 14px rgba(17,19,27,.1); transform: translateY(-3px); }
 .tool-icon svg { height: 18px; width: 18px; }
 .tool-icon--chatgpt svg { color: #10a37f; }.tool-icon--vs-code svg { color: #007acc; }.tool-icon--github svg { color: #24292f; }.tool-icon--ci-cd svg { color: #2088ff; }.tool-icon--figma svg { color: #f24e1e; }.tool-icon--react svg { color: #61dafb; }.tool-icon--tailwind-css svg { color: #06b6d4; }.tool-icon--next-js svg { color: #11131b; }.tool-icon--node-js svg { color: #539e43; }.tool-icon--laravel svg { color: #ff2d20; }.tool-icon--php svg { color: #777bb4; }.tool-icon--mysql svg { color: #00758f; }.tool-icon--git svg { color: #f05032; }.tool-icon--vercel svg { color: #11131b; }.tool-icon--rest-apis svg { color: #ff6c37; }
+.tool-cluster-icons .tool-icon:nth-child(2), .skill-group:nth-child(2) .skill-chip:nth-child(2) { animation-delay: .08s; }.tool-cluster-icons .tool-icon:nth-child(3), .skill-group:nth-child(3) .skill-chip:nth-child(3) { animation-delay: .16s; }.tool-cluster-icons .tool-icon:nth-child(4), .skill-group:nth-child(1) .skill-chip:nth-child(4) { animation-delay: .24s; }
+.skill-chip { opacity: 0; transform: translateY(-72px) rotate(-10deg) scale(.78); }
+.capabilities-section.is-visible .tool-icon, .capabilities-section.is-visible .skill-chip { animation: tool-icon-drop .75s cubic-bezier(.2,.8,.25,1) both; }
+@keyframes tool-icon-drop { 0% { opacity: 0; transform: translateY(-72px) rotate(-10deg) scale(.78); } 65% { opacity: 1; transform: translateY(7px) rotate(2deg) scale(1.02); } 100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
 .tool-cluster--left { left: 0; top: 184px; }.tool-cluster--right { right: 0; top: 184px; }.tool-cluster--bottom-left { bottom: 0; left: 23%; transform: translateX(-50%); }.tool-cluster--bottom-right { bottom: 0; right: 23%; transform: translateX(50%); }
 
 .projects-section { padding: 96px 0 104px; }

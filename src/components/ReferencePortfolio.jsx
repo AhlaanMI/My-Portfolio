@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   FiArrowUpRight,
@@ -302,8 +302,22 @@ function ToolCluster({ group, className }) {
 }
 
 function Capabilities() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="capabilities" className="section-muted capabilities-section">
+    <section ref={sectionRef} id="capabilities" className={`section-muted capabilities-section${isVisible ? " is-visible" : ""}`}>
       <div className="page-width capabilities-inner">
         <ToolCluster group={toolGroups[0]} className="tool-cluster--left" />
         <ToolCluster group={toolGroups[2]} className="tool-cluster--right" />
