@@ -134,7 +134,7 @@ function Navbar() {
 
 function Hero() {
   const roles = [
-    { label: "Full-Stack Developer", icon: FiCode, tone: "cream", description: "Building thoughtful products that work beautifully from front to back." },
+    { label: "AI-Assisted Builder", icon: FiCode, tone: "cream", description: "Building thoughtful products with AI-assisted workflows from idea to launch." },
     { label: "Product Designer", icon: FiCompass, tone: "blue", description: "Shaping clear interfaces and useful experiences around real people." },
     { label: "Content Creator", icon: FiMessageCircle, tone: "lavender", description: "Sharing ideas, experiments, and lessons from the work behind the screen." },
   ];
