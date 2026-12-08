@@ -1,7 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  FiArrowDownRight,
   FiArrowUpRight,
   FiBriefcase,
   FiCode,
@@ -37,6 +36,19 @@ import { experienceData } from "../data/experience";
 import { projectsData } from "../data/projects";
 
 const publicUrl = (path) => `${process.env.PUBLIC_URL || ""}${path}`;
+const googleMeetUrl = "https://meet.google.com/new";
+
+function GoogleMeetIcon() {
+  return (
+    <svg className="google-meet-icon" viewBox="0 0 32 24" aria-hidden="true">
+      <rect x="1" y="1" width="21" height="22" rx="5" fill="#00AC47" />
+      <path d="M22 8.2 30 4v16l-8-4.2V8.2Z" fill="#00832D" />
+      <path d="M1 6c0-2.76 2.24-5 5-5h10l-6 7H1V6Z" fill="#2684FC" />
+      <path d="M1 18h9l6 5H6a5 5 0 0 1-5-5Z" fill="#FFBA00" />
+      <path d="M22 8.2 30 4v7l-8 4.2V8.2Z" fill="#EA4335" />
+    </svg>
+  );
+}
 
 const navItems = [
   { label: "Experience", href: "#experience" },
@@ -112,26 +124,58 @@ function Navbar() {
 }
 
 function Hero() {
+  const roles = [
+    { label: "Full-Stack Developer", icon: FiCode, tone: "cream", description: "Building thoughtful products that work beautifully from front to back." },
+    { label: "Product Designer", icon: FiCompass, tone: "blue", description: "Shaping clear interfaces and useful experiences around real people." },
+    { label: "Content Creator", icon: FiMessageCircle, tone: "lavender", description: "Sharing ideas, experiments, and lessons from the work behind the screen." },
+  ];
+  const [activeRole, setActiveRole] = useState(0);
+  const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handlePointerMove = (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 2;
+      const y = (event.clientY / window.innerHeight - 0.5) * 2;
+      setEyePosition({ x: Math.max(-13, Math.min(13, x * 13)), y: Math.max(-9, Math.min(9, y * 9)) });
+    };
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", handlePointerMove);
+  }, []);
+
+  const visibleRoles = [-1, 0, 1].map((offset) => roles[(activeRole + offset + roles.length) % roles.length]);
   return (
     <section id="home" className="hero section-white">
       <div className="hero-inner page-width">
         <Reveal>
           <p className="hello"><span aria-hidden="true">👋</span> Assalamu Alaikum</p>
           <h1>I&apos;m <span>Ahlaan</span></h1>
-          <div className="hero-tags">
-            <span className="tag tag--cream"><FiCode /> Full-Stack Engineer</span>
-            <span className="tag tag--blue"><FiZap /> Builder</span>
+          <div className="hero-role-picker" aria-label="Choose a role">
+            {visibleRoles.map((role, index) => {
+              const Icon = role.icon;
+              const isActive = index === 1;
+              return (
+                <button
+                  key={role.label}
+                  type="button"
+                  className={`role-option role-option--${role.tone}${isActive ? " is-active" : ""}`}
+                  onClick={() => setActiveRole(roles.findIndex((item) => item.label === role.label))}
+                  aria-label={role.label}
+                  aria-pressed={isActive}
+                >
+                  <Icon />
+                  {isActive && <span>{role.label}</span>}
+                </button>
+              );
+            })}
           </div>
-          <p className="hero-lede">Full-stack software engineer based in Bahrain, turning ideas into products people can use, understand, and love.</p>
+          <p className="hero-lede">{roles[activeRole].description}</p>
           <div className="hero-actions">
-            <a className="primary-button" href="#projects">Explore My Work <FiArrowDownRight /></a>
-            <a className="text-link" href="#contact">Let&apos;s connect <FiArrowUpRight /></a>
+            <a className="primary-button" href={googleMeetUrl} target="_blank" rel="noreferrer"><GoogleMeetIcon /> Book a Free Meeting <FiArrowUpRight /></a>
           </div>
         </Reveal>
         <Reveal className="hero-portrait" delay={0.12}>
-          <div className="portrait-ring portrait-ring--one" />
-          <div className="portrait-ring portrait-ring--two" />
-          <div className="portrait-cutout"><img src={publicUrl("/HeroImage.jpg")} alt="Ahlaan Imamdeen" /></div>
+          <div className="hero-eye hero-eye--left"><div className="hero-eye-ball" style={{ transform: `translate(${eyePosition.x}px, ${eyePosition.y}px)` }}><span /></div></div>
+          <div className="hero-eye hero-eye--right"><div className="hero-eye-ball" style={{ transform: `translate(${eyePosition.x}px, ${eyePosition.y}px)` }}><span /></div></div>
         </Reveal>
       </div>
     </section>
@@ -165,22 +209,6 @@ function ExperienceCard({ item, filter }) {
   );
 }
 
-function BehindScenes() {
-  const images = [
-    { src: "/HeroImage.jpg", alt: "Ahlaan at work", className: "scene scene--portrait" },
-    { src: "/images/chatbot.PNG", alt: "AI project artwork", className: "scene" },
-    { src: "/images/prodect.PNG", alt: "FlowStack dashboard", className: "scene scene--wide" },
-    { src: "/images/parmacy.PNG", alt: "Pharmacy point of sale interface", className: "scene scene--square" },
-    { src: "/images/extreme.png", alt: "Extreme Fitness responsive website", className: "scene scene--wide" },
-  ];
-  return (
-    <Reveal className="behind-scenes">
-      <div className="scene-strip">{images.map((image) => <img key={image.src} className={image.className} src={publicUrl(image.src)} alt={image.alt} loading="lazy" />)}</div>
-      <p>A little behind the scenes — the products, places, and problems that shaped my journey.</p>
-    </Reveal>
-  );
-}
-
 function Experience() {
   const [filter, setFilter] = useState("All");
   const visibleItems = useMemo(() => experienceData, []);
@@ -193,7 +221,6 @@ function Experience() {
         </div>
         <div className="experience-grid">{visibleItems.map((item, index) => <Reveal key={item.id} delay={index * 0.06}><ExperienceCard item={item} filter={filter} /></Reveal>)}</div>
         <a className="outline-button centered-button" href="#projects">See the work behind the roles <FiArrowUpRight /></a>
-        <BehindScenes />
       </div>
     </section>
   );
@@ -244,6 +271,24 @@ const projectHighlights = [
   projectsData.find((project) => project.id === "extreme-fitness"),
   projectsData.find((project) => project.id === "automile"),
   projectsData.find((project) => project.id === "pharmacy-pos"),
+  {
+    id: "urban-innovation-website",
+    title: "Urban Innovation Services",
+    subtitle: "Company website",
+    year: "2026",
+    tags: ["Website", "Frontend", "Odoo"],
+    image: "/images/urban.png",
+    liveUrl: "https://www.urbaninnovation.qa/",
+  },
+  {
+    id: "bridal-senses-website",
+    title: "Bridal Senses",
+    subtitle: "Bridal services website",
+    year: "2026",
+    tags: ["Website", "Responsive", "Brand experience"],
+    image: "/images/bridalseses.png",
+    liveUrl: "https://www.bridalsenses.site/",
+  },
 ].filter(Boolean);
 
 function ProjectCard({ project, index }) {
@@ -258,13 +303,63 @@ function ProjectCard({ project, index }) {
   );
 }
 
+const contentImages = [
+  "4.png",
+  "6.png",
+  "ad1.png",
+  "Black White and Red Typographic Productivity Quote Instagram Post.png",
+  "dd1.png",
+  "go1.png",
+  "go2.png",
+  "go3.png",
+  "go4.png",
+  "Lime Green and Beige Modern Brand Visuals Instagram Post.png",
+  "salon2.png",
+];
+
+function ContentGallery() {
+  const renderSlides = (isDuplicate = false) => contentImages.map((file, index) => (
+    <div className="content-slide" key={`${isDuplicate ? "duplicate-" : ""}${file}`} aria-hidden={isDuplicate}>
+      <img src={publicUrl(`/images/content/${file}`)} alt={isDuplicate ? "" : `Content piece ${index + 1}`} loading="lazy" />
+    </div>
+  ));
+
+  return (
+    <div className="content-gallery" aria-label="Content gallery">
+      <div className="content-gallery-intro">
+        <span className="eyebrow">Content &amp; ideas</span>
+        <h3>A collection of things I&apos;ve made.</h3>
+        <p>A continuously moving shelf of visual experiments, campaigns, and creative work.</p>
+      </div>
+      <div className="content-marquee">
+        <div className="content-track">{renderSlides()}{renderSlides(true)}</div>
+      </div>
+    </div>
+  );
+}
+
+function RecentProjectsSlider() {
+  const renderProjects = (isDuplicate = false) => projectHighlights.map((project, index) => (
+    <Reveal key={`${isDuplicate ? "duplicate-" : ""}${project.id}`} delay={isDuplicate ? 0 : index * 0.04} className="project-slide">
+      <ProjectCard project={project} index={index} />
+    </Reveal>
+  ));
+
+  return (
+    <div className="projects-marquee" aria-label="Recent projects carousel">
+      <div className="projects-track">{renderProjects()}{renderProjects(true)}</div>
+    </div>
+  );
+}
+
 function Projects() {
   return (
     <section id="projects" className="section-white projects-section">
       <div className="page-width">
         <Reveal><SectionIntro eyebrow="Selected work" title="Recent projects" description="A collection of products and experiences shaped from real problems." /></Reveal>
-        <div className="projects-grid">{projectHighlights.map((project, index) => <Reveal key={project.id} delay={index * 0.06}><ProjectCard project={project} index={index} /></Reveal>)}</div>
+        <RecentProjectsSlider />
         <div className="projects-footer"><PillLink href={site.github} external>View more on GitHub</PillLink></div>
+        <ContentGallery />
       </div>
     </section>
   );
@@ -307,7 +402,7 @@ function Contact() {
     { label: "Email", href: `mailto:${site.email}`, icon: FiMail },
   ];
   return (
-    <section id="contact" className="contact-section"><div className="page-width"><div className="contact-card"><Reveal><span className="section-kicker section-kicker--light"><FiMessageCircle /> Open to good ideas</span><h2>Let&apos;s build something useful.</h2><p>Based in Bahrain and open to product ideas, engineering opportunities, and thoughtful collaborations. Send it my way.</p><div className="contact-actions"><a className="primary-button primary-button--light" href={`mailto:${site.email}`}>Send an email <FiSend /></a><a className="outline-button outline-button--light" href={site.github} target="_blank" rel="noreferrer">Browse GitHub <FiExternalLink /></a></div><div className="social-row">{socialLinks.map(({ label, href, icon: Icon }) => <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel="noreferrer" aria-label={label}><Icon /></a>)}</div></Reveal><div className="contact-portrait"><img src={publicUrl("/HeroImage.jpg")} alt="Ahlaan Imamdeen" /></div></div></div></section>
+    <section id="contact" className="contact-section"><div className="page-width"><div className="contact-card"><Reveal><span className="section-kicker section-kicker--light"><FiMessageCircle /> Open to good ideas</span><h2>Let&apos;s build something useful.</h2><p>Based in Bahrain and open to product ideas, engineering opportunities, and thoughtful collaborations. Send it my way.</p><div className="contact-actions"><a className="primary-button primary-button--light" href={`mailto:${site.email}`}>Send an email <FiSend /></a><a className="outline-button outline-button--light" href={site.github} target="_blank" rel="noreferrer">Browse GitHub <FiExternalLink /></a></div><div className="social-row">{socialLinks.map(({ label, href, icon: Icon }) => <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel="noreferrer" aria-label={label}><Icon /></a>)}</div></Reveal><div className="contact-portrait"><img src={publicUrl("/images/developer-footer-transparent (2).webp")} alt="Ahlaan Imamdeen at his desk" /></div></div></div></section>
   );
 }
 
