@@ -48,8 +48,8 @@ img { display: block; max-width: 100%; }
 .resume-button svg { height: 12px; width: 12px; }
 .menu-button { background: transparent; border: 0; display: none; margin-left: auto; }
 
-.hero { min-height: 625px; padding: 125px 0 0; position: relative; text-align: center; }
-.hero-inner { align-items: center; display: flex; flex-direction: column; }
+.hero { display: flex; flex-direction: column; min-height: 625px; padding: 125px 0 0; position: relative; text-align: center; }
+.hero-inner { align-items: center; display: flex; flex: 1; flex-direction: column; justify-content: space-between; }
 .hello { color: #595d66; font-size: 12px; margin-bottom: 8px; }
 .hello span { font-size: 16px; margin-right: 5px; }
 .hero h1 { font-family: Manrope, sans-serif; font-size: clamp(58px, 9vw, 104px); font-weight: 800; letter-spacing: -.085em; line-height: .98; }
@@ -71,8 +71,8 @@ img { display: block; max-width: 100%; }
 .primary-button .google-meet-icon { flex: 0 0 17px; height: 13px; width: 17px; }
 .text-link { align-items: center; display: inline-flex; font-size: 11px; gap: 7px; }
 .text-link:hover { text-decoration: underline; }
-.hero-portrait { display: flex; gap: 32px; height: 178px; justify-content: center; margin-top: 34px; position: relative; width: 370px; }
-.hero-eye { animation: hero-eye-blink 6s ease-in-out infinite; border: 1px solid #151821; border-radius: 50%; height: 162px; overflow: hidden; position: relative; transform-origin: center; width: 162px; }
+.hero-portrait { display: flex; gap: 32px; height: 113px; justify-content: center; margin-top: 34px; position: relative; width: 370px; }
+.hero-eye { animation: hero-eye-blink 6s ease-in-out infinite; border: 1px solid #151821; border-radius: 50%; clip-path: inset(0 0 30% 0); height: 162px; overflow: hidden; position: relative; transform-origin: center; width: 162px; }
 .hero-eye--right { animation-delay: .16s; }
 .hero-eye-ball { align-items: center; background: var(--ink); border-radius: 50%; display: flex; height: 116px; justify-content: center; left: 22px; position: absolute; top: 17px; transition: transform .18s cubic-bezier(.2,.7,.2,1); width: 116px; }
 .hero-eye-ball span { background: #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(17,19,27,.04); height: 23px; left: 23px; position: absolute; top: 22px; width: 23px; }
@@ -206,7 +206,7 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 720px) {
   .page-width { width: min(100% - 32px, var(--max-width)); }.site-header { padding-top: 9px; }.nav-shell { width: calc(100% - 32px); }.nav-links { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 30px rgba(17,19,27,.1); display: none; flex-direction: column; gap: 4px; left: 0; padding: 13px; position: absolute; right: 0; top: 54px; }.nav-links--open { display: flex; }.nav-links a { text-align: center; width: 100%; }.nav-actions { margin-left: auto; }.menu-button { align-items: center; display: inline-flex; font-size: 19px; justify-content: center; }
-  .hero { min-height: 600px; padding-top: 113px; }.hero h1 { font-size: clamp(54px, 17vw, 85px); }.hero-role-picker { gap: 6px; width: calc(100vw - 32px); }.role-option.is-active { font-size: 13px; padding-inline: 15px; }.hero-lede { max-width: 290px; }.hero-actions { flex-direction: column; gap: 13px; }.hero-portrait { gap: 21px; margin-top: 29px; transform: scale(.82); }.section-intro h2, .capabilities-main h2 { font-size: 37px; }.experience-section, .education-section, .capabilities-section, .projects-section, .process-section, .services-section, .beyond-section { padding-block: 68px; }
+  .hero { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: 96px 0 0; }.hero h1 { font-size: clamp(54px, 17vw, 85px); }.hero-role-picker { gap: 6px; width: calc(100vw - 32px); }.role-option.is-active { font-size: 13px; padding-inline: 15px; }.hero-lede { max-width: 290px; }.hero-actions { flex-direction: column; gap: 13px; }.hero-portrait { gap: 21px; margin-top: 0; transform: scale(.82); transform-origin: center bottom; }.section-intro h2, .capabilities-main h2 { font-size: 37px; }.experience-section, .education-section, .capabilities-section, .projects-section, .process-section, .services-section, .beyond-section { padding-block: 68px; }
   .experience-grid, .education-grid, .projects-grid, .process-grid, .services-grid, .beyond-grid { grid-template-columns: 1fr; }.experience-grid { gap: 12px; }.experience-card { min-height: auto; padding: 21px 19px; }.card-topline { flex-direction: column; }.card-period { margin-left: 39px; margin-top: -6px; }.card-bottomline { align-items: flex-start; flex-direction: column; }.education-grid { gap: 30px; }.skill-group-row { grid-template-columns: 1fr; }.capabilities-main > p { max-width: 290px; }.projects-grid { gap: 25px; }.project-slide { flex-basis: 250px; width: 250px; }.project-image { height: 230px; }.content-gallery { margin-top: 48px; padding-top: 44px; }.content-slide { flex-basis: 168px; height: 208px; }.process-card { height: 275px; }.service-card { min-height: 190px; }.beyond-grid { gap: 28px; }.beyond-collage { height: 300px; }.collage-small--one { height: 125px; }.collage-small--two { height: 120px; }.contact-card { min-height: 490px; padding: 34px 24px; }.contact-card h2 { font-size: 37px; max-width: 275px; }.contact-actions { align-items: flex-start; flex-direction: column; }.contact-portrait { bottom: 0; height: 225px; opacity: .8; right: 2px; width: 190px; }.social-row { margin-top: 23px; position: relative; z-index: 2; }.footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; gap: 12px; }.footer-bottom { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
